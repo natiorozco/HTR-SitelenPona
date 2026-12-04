@@ -76,3 +76,7 @@ python Etapa_3/herramienta/clasificador.py Etapa_2/sitelen-pona-handwritten-png-
 ### Resultados
 
 Quedan en `Etapa_3/resultados/`: calibración (`calibracion.md`), figuras de confiabilidad y riesgo frente a cobertura (`figuras/`) y los registros de cada sesión del agente (`registros/`). La temperatura, los umbrales y el hash de los pesos están en `Etapa_3/herramienta/calibracion.json`. Los pesos que usa el agente están en `Etapa_3/modelos/`.
+
+## Validación del agente
+
+El protocolo, los comandos y el esquema de evidencia están en [Parte 2. Validación del agente](validacion/README.md).

@@ -1,0 +1,111 @@
+{
+  "modo": "agente",
+  "modelo": "qwen3:8b",
+  "modelo_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "seed_muestreo": 2026,
+  "glifos_por_sesion": 4,
+  "muestra_agente": true,
+  "pensar": false,
+  "temperatura_llm": 0,
+  "pedido": "¿Qué dicen estos glifos?",
+  "pesos_sha256": "16a194ccf9fe26b30b09966c6b0df5b6a9ad481d24b7429285cb9a08e531f09d",
+  "calibracion_sha256": "32cadf13f50715e00c375cc7c9d83351317c5c3b07dce6c1ea995c1cb25a4252",
+  "splits_sha256": "2919e951f175a8f0fe09bb22200a9fcdc67fea025bcb883eef817d0addd2d492",
+  "calibracion": {
+    "temperatura": 1.7423,
+    "umbrales": {
+      "aceptar": 0.8882,
+      "rechazar": 0.2702
+    },
+    "criterios": {
+      "riesgo_max_aceptadas_val": 0.01,
+      "percentil_rechazo_val": 1.0,
+      "ajuste": "solo validación; test solo se reporta"
+    },
+    "pesos": {
+      "archivo": "resnet18_aug_seed0.pt",
+      "sha256": "16a194ccf9fe26b30b09966c6b0df5b6a9ad481d24b7429285cb9a08e531f09d"
+    },
+    "verificacion": {
+      "preprocesamiento_png": {
+        "revisadas": 300,
+        "identicas": 300,
+        "max_diferencia_pixel": 0
+      },
+      "predicciones_etapa2": {
+        "muestras": 1887,
+        "coincidencia_top1": 1.0
+      }
+    },
+    "metricas": {
+      "val": {
+        "exactitud_top1": 0.9617277200656096,
+        "nll_antes": 0.2710730731487274,
+        "nll_despues": 0.20565466582775116,
+        "ece_antes": 0.02360489349374361,
+        "ece_despues": 0.010656106546969253,
+        "reparto": {
+          "aceptada": {
+            "fraccion": 0.910880262438491,
+            "n": 1666,
+            "exactitud": 0.9903961584633854
+          },
+          "dudosa": {
+            "fraccion": 0.07873154729360306,
+            "n": 144,
+            "exactitud": 0.7361111111111112
+          },
+          "rechazada": {
+            "fraccion": 0.01038819026790596,
+            "n": 19,
+            "exactitud": 0.15789473684210525
+          },
+          "errores_aceptados": {
+            "n": 16,
+            "fraccion_de_errores": 0.22857142857142856
+          }
+        }
+      },
+      "test": {
+        "exactitud_top1": 0.9782723900370959,
+        "nll_antes": 0.11668606847524643,
+        "nll_despues": 0.10071515291929245,
+        "ece_antes": 0.01244701359817826,
+        "ece_despues": 0.009994893831807438,
+        "reparto": {
+          "aceptada": {
+            "fraccion": 0.9411764705882353,
+            "n": 1776,
+            "exactitud": 0.9954954954954955
+          },
+          "dudosa": {
+            "fraccion": 0.051934287228404874,
+            "n": 98,
+            "exactitud": 0.7755102040816326
+          },
+          "rechazada": {
+            "fraccion": 0.00688924218335983,
+            "n": 13,
+            "exactitud": 0.15384615384615385
+          },
+          "errores_aceptados": {
+            "n": 8,
+            "fraccion_de_errores": 0.1951219512195122
+          }
+        }
+      }
+    }
+  },
+  "dispositivo_resnet": "cpu",
+  "python": "3.10.4",
+  "paquetes": {
+    "torch": "2.10.0+cpu",
+    "torchvision": "0.25.0+cpu",
+    "ollama": "0.6.1",
+    "numpy": "2.2.6",
+    "pillow": "12.2.0"
+  },
+  "n_previsto": 38,
+  "fotos": false,
+  "a7_original": false
+}

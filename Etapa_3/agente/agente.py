@@ -22,6 +22,7 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from uuid import uuid4
 
 import ollama
 
@@ -98,10 +99,11 @@ HERRAMIENTAS = [
 
 class Registro:
 
-    def __init__(self):
-        REGISTROS.mkdir(parents=True, exist_ok=True)
-        self.path = REGISTROS / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}.jsonl"
-        self.f = open(self.path, "a", encoding="utf-8")
+    def __init__(self, directorio=REGISTROS):
+        directorio.mkdir(parents=True, exist_ok=True)
+        sello = datetime.now().strftime("%Y%m%d-%H%M%S")
+        self.path = directorio / f"{sello}-{uuid4().hex[:12]}.jsonl"
+        self.f = open(self.path, "x", encoding="utf-8")
 
     def __call__(self, evento, **datos):
         fila = {"t": datetime.now().isoformat(timespec="milliseconds"), "evento": evento, **datos}
@@ -191,8 +193,8 @@ def ejecutar_herramienta(nombre, entrada, imagenes, clf, clasificaciones, regist
     return f"error: herramienta desconocida '{nombre}'", None
 
 
-def correr_agente(imagenes, pedido, clf, modelo=MODELO, pensar=False):
-    registro = Registro()
+def correr_agente(imagenes, pedido, clf, modelo=MODELO, pensar=False, directorio_registros=REGISTROS):
+    registro = Registro(directorio_registros)
     registro("inicio", modelo=modelo, pensar=pensar, pedido=pedido,
              temperatura=clf.calibracion["temperatura"], umbrales=clf.calibracion["umbrales"],
              imagenes=[{"posicion": i + 1, "archivo": Path(x).name,
